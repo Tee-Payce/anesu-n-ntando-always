@@ -1,0 +1,29 @@
+.floating-cupid-wrapper {
+  position: fixed;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 9999;
+  will-change: left, top;
+}
+
+.floating-cupid {
+  width: 90px;
+  animation: bob 3.5s ease-in-out infinite;
+}
+
+.cupid-arrow {
+  position: fixed;
+  width: 42px;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: left, top, transform;
+}
+
+@keyframes bob {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
