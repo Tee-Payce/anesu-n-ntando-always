@@ -12,7 +12,7 @@ export function MusicPlayer({ autoPlay = false }: MusicPlayerProps) {
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const audio = new Audio("/background_music2.mp3");
+    const audio = new Audio("/background-music.mp3");
     audio.loop = true;
     audio.volume = 0.5;
     audioRef.current = audio;

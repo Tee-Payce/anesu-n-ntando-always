@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
+import { Loader2 } from "lucide-react";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Please share your full name").max(100),
@@ -106,22 +107,27 @@ export function RsvpForm() {
       {/* Attendance toggle */}
       <div>
         <label className={label}>Attendance *</label>
-        <div className="mt-2 flex gap-3">
-          {(["accept", "decline"] as const).map((v) => (
-            <button
-              type="button"
-              key={v}
-              onClick={() => setAttendance(v)}
-              disabled={loading}
-              className={`flex-1 border px-4 py-3 text-sm tracking-[0.25em] uppercase transition cursor-pointer disabled:opacity-50 ${
-                attendance === v
-                  ? "border-gold bg-gold/10 text-foreground"
-                  : "border-border text-muted-foreground hover:border-gold/60"
-              }`}
-            >
-              {v === "accept" ? "Joyfully Accept" : "Regretfully Decline"}
-            </button>
-          ))}
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+          {(["accept", "decline"] as const).map((v) => {
+            const isSelected = attendance === v;
+            const isAccept = v === "accept";
+            return (
+              <button
+                type="button"
+                key={v}
+                onClick={() => setAttendance(v)}
+                disabled={loading}
+                aria-pressed={isSelected}
+                className={`flex-1 rounded-full border px-5 py-3 text-[0.7rem] tracking-[0.28em] uppercase transition-colors duration-200 cursor-pointer disabled:opacity-50 ${
+                  isSelected
+                    ? "border-gold bg-gold/10 text-foreground"
+                    : "border-border bg-transparent text-muted-foreground hover:border-gold/60 hover:text-foreground"
+                }`}
+              >
+                {isAccept ? "Joyfully Accept" : "Regretfully Decline"}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -177,13 +183,20 @@ export function RsvpForm() {
       )}
 
       {/* Submit */}
-      <div className="pt-4 text-center">
+      <div className="pt-6 text-center">
         <button
           type="submit"
           disabled={loading}
-          className="border border-foreground/80 bg-foreground px-10 py-4 text-xs tracking-[0.4em] uppercase text-primary-foreground transition cursor-pointer hover:bg-transparent hover:text-foreground disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-foreground bg-foreground px-11 py-3.5 text-[0.7rem] tracking-[0.35em] uppercase text-ivory transition-colors duration-200 cursor-pointer hover:bg-transparent hover:text-foreground disabled:opacity-55 disabled:cursor-not-allowed"
         >
-          {loading ? "Sending…" : "Send RSVP"}
+          {loading ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span>Sending…</span>
+            </>
+          ) : (
+            "Send RSVP"
+          )}
         </button>
       </div>
     </form>

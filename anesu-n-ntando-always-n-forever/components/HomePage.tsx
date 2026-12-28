@@ -36,7 +36,7 @@ export function HomePage() {
 
   return (
     <>
-      <FloatingCupid />
+      {/* <FloatingCupid /> */}
       <Toaster position="top-center" />
 
       <AnimatePresence>
@@ -80,21 +80,22 @@ export function HomePage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.4, duration: 1 }}
-                    className="mb-3 text-[0.62rem] sm:text-[0.68rem] tracking-[0.45em] uppercase"
+                    className="mb-1 text-[0.42rem] sm:text-[0.48rem] tracking-[0.45em] uppercase w-50"
                     style={{ color: "#7A6A55" }}
                   >
-                    {weddingConfig.date.eyebrow}
+                    {/* {weddingConfig.date.eyebrow} */}
+                    I have found the one whom my soul loves.
                   </motion.p>
 
                   <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 1.2 }}
-                    className="font-display italic text-xl sm:text-4xl md:text-[2.6rem] leading-tight"
+                    className="font-display italic text-md sm:text-md md:text-[1.6rem] leading-tight"
                     style={{ color: "#3B3A2E" }}
                   >
                     {weddingConfig.couple.fullNames.partnerOne}
-                    <span className="mx-2 text-xl sm:text-lg" style={{ color: "#5B6142" }}>
+                    <span className="mx-2 text-lg sm:text-md" style={{ color: "#5B6142" }}>
                       &amp;
                     </span>
                     {weddingConfig.couple.fullNames.partnerTwo}
@@ -121,7 +122,7 @@ export function HomePage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.5, duration: 1 }}
-                    className="mt-1 space-y-3 font-serif text-[0.82rem] sm:text-[0.92rem] leading-relaxed"
+                    className="mt-1 space-y-3 font-serif text-[0.62rem] sm:text-[0.72rem] leading-relaxed"
                     style={{ color: "#4A4A3A" }}
                   >
                     {weddingConfig.story.paragraphs.map((paragraph, i) => (
@@ -133,7 +134,7 @@ export function HomePage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.8, duration: 1 }}
-                    className="mt-2 font-semibold text-[0.65rem] tracking-[0.4em] uppercase"
+                    className="mt-1 font-semibold text-[0.45rem] tracking-[0.4em] uppercase w-40"
                     style={{ color: "#7A7A6A" }}
                   >
                     {weddingConfig.story.scripture}
@@ -206,7 +207,7 @@ export function HomePage() {
 
               <div className="mt-5 flex justify-center">
                 <img
-                  src="/flowers.png"
+                  src="/lav-flower.png"
                   alt="Floral decoration"
                   className="w-full max-w-md object-contain"
                 />
@@ -228,13 +229,13 @@ export function HomePage() {
                 <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-10 text-center">
                   <p className="text-[0.65rem] tracking-[0.5em] uppercase text-gold">Location</p>
                   <div className="gold-line mx-auto my-4 w-16" />
-                  <p className="font-display italic text-2xl md:text-3xl text-wax leading-tight">
+                  <p className="font-display italic text-xl md:text-2xl text-wax leading-tight">
                     {weddingConfig.venue.name}
                   </p>
-                  <p className="mt-2 font-serif text-base md:text-lg italic text-foreground/75">
+                  <p className="mt-2 font-serif text-sm md:text-sm italic text-foreground/75 w-50">
                     {weddingConfig.venue.addressLine1}
                   </p>
-                  <p className="mt-1 font-serif text-base md:text-lg italic text-foreground/75">
+                  <p className="mt-1 font-serif text-sm md:text-sm italic text-foreground/75">
                     {weddingConfig.venue.addressLine2}
                   </p>
                 </div>
@@ -243,10 +244,10 @@ export function HomePage() {
                 href={weddingConfig.venue.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 mx-auto inline-flex items-center gap-2 border border-gold bg-background/60 px-5 py-2.5 text-[0.65rem] tracking-[0.35em] uppercase text-foreground transition-colors hover:bg-gold hover:text-ivory"
+                className="group mt-4 mx-auto inline-flex items-center gap-2 rounded-full border border-gold/70 bg-transparent px-7 py-2.5 text-[0.65rem] tracking-[0.35em] uppercase text-foreground transition-colors duration-200 hover:bg-gold hover:text-ivory"
               >
-                <MapPin className="h-3.5 w-3.5" />
-                Open in Maps
+                <MapPin className="h-3.5 w-3.5 text-gold transition-colors duration-200 group-hover:text-ivory" />
+                <span>Open in Maps</span>
               </a>
             </section>
 
@@ -363,14 +364,14 @@ export function HomePage() {
             <section id="rsvp" className="py-12">
               <div className="mx-auto max-w-3xl px-6">
                 <SectionHeading eyebrow="Kindly Respond" title="RSVP" />
-                <p className="mb-4 text-center font-serif text-lg text-foreground/80">
-                  Please confirm your attendance by{" "}
+                <p className="mb-4 text-center font-serif text-md text-foreground/80">
+                  Nothing would make us happier than celebrating this day surrounded by our favorite people. Please let us know whether you will be able to join us by {" "}
                   <span className="text-gold">{weddingConfig.date.rsvpDeadline}</span>.
                 </p>
-                <p className="mb-4 text-center text-sm italic text-muted-foreground">
+                {/* <p className="mb-4 text-center text-sm italic text-muted-foreground">
                   Each invitation includes named guests. Where a plus-one is included, this will be
                   indicated on your invitation.
-                </p>
+                </p> */}
                 <p className="mb-10 text-center text-sm italic text-muted-foreground">
                   If you are unable to attend, we would still love to hear from you. Please let us
                   know by filling out the RSVP form, as this helps us with our planning.{" "}
@@ -411,11 +412,26 @@ export function HomePage() {
                           key={entryIdx}
                           className="font-serif bg-white rounded-lg p-4 text-base text-foreground/80 space-y-1"
                         >
-                          {fields.map((field) => (
-                            <p key={field.label}>
-                              <span className="text-gold">{field.label}:</span> {field.value}
-                            </p>
-                          ))}
+                          {fields.map((field) => {
+                            const isUrl = /^https?:\/\//i.test(field.value.trim());
+                            return (
+                              <p key={field.label}>
+                                <span className="text-gold">{field.label}:</span>{" "}
+                                {isUrl ? (
+                                  <a
+                                    href={field.value.trim()}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="italic underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
+                                  >
+                                    Click here to send gift
+                                  </a>
+                                ) : (
+                                  field.value
+                                )}
+                              </p>
+                            );
+                          })}
                         </div>
                       ))}
                     </AccordionContent>

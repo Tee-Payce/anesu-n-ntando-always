@@ -45,8 +45,8 @@
 
   /* Palette — deep charcoal, warm ivory, muted gold */
   --ivory: oklch(0.965 0.012 85);
-  --gold: oklch(0.72 0.09 78);
-  --gold-soft: oklch(0.85 0.05 82);
+  --gold: oklch(34.563% 0.03235 144.891);
+  --gold-soft: oklch(85.208% 0.08171 149.568);
   --envelope: oklch(0.94 0.018 82);
   --envelope-dark: oklch(0.82 0.03 80);
   --wax: oklch(0.36 0.08 25);
@@ -86,6 +86,7 @@
   * {
     border-color: var(--color-border);
   }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -93,7 +94,11 @@
     font-weight: 300;
     letter-spacing: 0.01em;
   }
-  h1, h2, h3, h4 {
+
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: 0.02em;

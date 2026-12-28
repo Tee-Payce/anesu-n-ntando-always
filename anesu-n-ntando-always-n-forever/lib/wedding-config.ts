@@ -10,7 +10,7 @@ export const weddingConfig = {
   date: {
     display: "18 September 2027",
     displayCompact: "2027",
-    eyebrow: "Save · The · Date",
+    eyebrow: "18 September 2027",
     footerWords: "Always · & · Forever",
     // ISO string used by the live countdown timer (10:00 CAT / Harare UTC+2)
     countdownTargetIso: "2027-09-18T10:00:00+02:00",
@@ -21,9 +21,9 @@ export const weddingConfig = {
     paragraphs: [
       "Some stories are written in the stars, while others are written through time, patience and love.",
       "Our story began in 2021, blossoming through the countless memories and growing stronger through every season. For much of our journey, love meant bridging distances, cherishing moments together and finding ways to remain close despite the miles between us. What started as separate journeys became one shared dream.",
-      // "Today, we invite you to witness the begin of our forever.",
+      "Our greatest chapter begins here.",
     ],
-    scripture: "Our greatest chapter begins here.",
+    scripture: "Prov 18:22 'He who finds a wife finds a good thing, and obtains favor from the lord.'",
   },
   schedule: [
     {
@@ -51,8 +51,8 @@ export const weddingConfig = {
     eyebrow: "The Golden Cornifer Weddings and Conference Centre",
     title: "Where We Gather",
     name: "The Golden Cornifer",
-    addressLine1: "30 Quendon Road, Strathaven",
-    addressLine2: ", Harare, Zimbabwe",
+    addressLine1: "30 Quendon Road, Strathaven,",
+    addressLine2: "Harare, Zimbabwe",
     mapsUrl: "https://www.google.com/maps/place/Golden+Conifer+Wedding+%26+Conference+Centre/@-17.8004359,31.0179562,17z/data=!3m1!4b1!4m6!3m5!1s0x1931a59143cbce15:0x35187c69341b23c!8m2!3d-17.8004359!4d31.0179562!16s%2Fg%2F1pp2vbznq?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
   },
   attire: {
@@ -84,9 +84,9 @@ export const weddingConfig = {
         title: "Bank Details",
         entries: [
           [
-            { label: "Bank Name", value: "To be added" },
-            { label: "Account Name", value: "Anesu & Ntando" },
-            { label: "Account Number", value: "To be added" },
+            { label: "Bank Name", value: "Monzo" },
+            { label: "Account Name", value: "Ntandoyenkosi Shumba" },
+            { label: "Account Number", value: "https://monzo.me/ntandoyenkosishumba?h=E-jRB8&account_type=personal" },
           ],
         ],
       },
@@ -95,8 +95,12 @@ export const weddingConfig = {
         title: "Mobile Money Details",
         entries: [
           [
-            { label: "Account Name", value: "To be added" },
-            { label: "Number", value: "To be added" },
+            { label: "Account Name", value: "Anesu Mathias Mare" },
+            { label: "Number", value: "+263 778 481 9858 (Ecocash)" },
+          ],
+          [
+            { label: "Account Name", value: "Ntandoyenkosi Shumba" },
+            { label: "Number", value: "link (Paypal)" },
           ],
         ],
       },
@@ -137,7 +141,7 @@ export const weddingConfig = {
     },
     {
       q: "Who can I contact for questions?",
-      a: "Please update with Anesu & Ntando's contact details.",
+      a: "Anesu +263 778 481 9858 & Ntando +44 7467 296239.",
     },
   ],
 };
