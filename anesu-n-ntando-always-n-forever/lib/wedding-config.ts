@@ -68,12 +68,16 @@ export const weddingConfig = {
   },
   // Replace with paths inside /public (e.g. "/photo-1.jpg") once couple photos are added
   photos: [
-    { src: "", label: "Memory I" },
-    { src: "", label: "Memory II" },
-    { src: "", label: "Memory III" },
-    { src: "", label: "Memory IV" },
-    { src: "", label: "Memory V" },
-    { src: "", label: "Memory VI" },
+    { src: "/photo1.jpeg", label: "Memory I" },
+    { src: "/photo2.jpeg", label: "Memory II" },
+    { src: "/photo-3.jpeg", label: "Memory III" },
+    { src: "/photo-4.jpeg", label: "Memory IV" },
+    { src: "/photo-5.jpeg", label: "Memory V" },
+    { src: "/photo-6.jpeg", label: "Memory VI" },
+    { src: "/photo-7.jpeg", label: "Memory VII" },
+    { src: "/photo-8.jpeg", label: "Memory VIII" },
+    { src: "/photo-9.jpeg", label: "Memory IX" },
+
   ],
   gifts: {
     intro:

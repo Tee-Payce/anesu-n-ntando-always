@@ -52,8 +52,8 @@ export function MusicPlayer({ autoPlay = false }: MusicPlayerProps) {
       aria-label={playing ? "Mute music" : "Play music"}
       className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full cursor-pointer"
       style={{
-        background: "linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%)",
-        boxShadow: "0 4px 20px color-mix(in oklab, var(--gold) 40%, transparent)",
+        background: "linear-gradient(135deg, var(--sage-deep) 0%, #6c6a7a 55%, var(--lavender-deep) 100%)",
+        boxShadow: "0 4px 20px rgba(107, 91, 142, 0.30)",
       }}
       initial={{ opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}

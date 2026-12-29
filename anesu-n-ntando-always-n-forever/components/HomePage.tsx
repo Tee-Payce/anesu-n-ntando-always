@@ -15,7 +15,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Toaster } from "@/components/ui/sonner";
-import FloatingCupid from "@/components/FloatingCupid";
+// import FloatingCupid from "@/components/FloatingCupid";
 import { PhotoCarousel } from "@/components/PhotoCarousel";
 import { weddingConfig } from "@/lib/wedding-config";
 
@@ -58,14 +58,19 @@ export function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="min-h-screen bg-background text-foreground"
+            className="min-h-screen text-foreground"
+            style={{
+              backgroundColor: "var(--background)",
+              backgroundImage:
+                "radial-gradient(ellipse 75% 420px at 12% 20%, rgba(156, 175, 136, 0.11), transparent 70%), radial-gradient(ellipse 70% 440px at 88% 36%, rgba(184, 169, 217, 0.13), transparent 70%), radial-gradient(ellipse 68% 420px at 18% 58%, rgba(200, 162, 200, 0.10), transparent 70%), radial-gradient(ellipse 72% 460px at 86% 78%, rgba(156, 175, 136, 0.10), transparent 70%), radial-gradient(ellipse 65% 380px at 50% 94%, rgba(184, 169, 217, 0.11), transparent 72%)",
+            }}
           >
             {/* HERO — Framed with user-provided /first-card.png embossed card background */}
             <section
               className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-0 sm:px-6 sm:py-10"
               style={{
                 background:
-                  "linear-gradient(180deg, #EDE1D3 0%, #EADCCC 65%, var(--background) 100%)",
+                  "radial-gradient(circle at 12% 18%, rgba(156, 175, 136, 0.16), transparent 46%), radial-gradient(circle at 88% 22%, rgba(184, 169, 217, 0.16), transparent 46%), radial-gradient(circle at 82% 86%, rgba(200, 162, 200, 0.12), transparent 44%), linear-gradient(180deg, #EDE1D3 0%, #EADCCC 65%, var(--background) 100%)",
               }}
             >
               <div className="relative flex w-full max-w-[460px] md:max-w-[500px] aspect-[607/1075] items-center justify-center sm:shadow-[0_24px_70px_rgba(90,70,45,0.16)]">
@@ -189,14 +194,22 @@ export function HomePage() {
                           className="w-px h-8"
                           style={{
                             background:
-                              "linear-gradient(to bottom, var(--gold), color-mix(in oklab, var(--gold) 30%, transparent))",
+                              "linear-gradient(to bottom, var(--sage), color-mix(in oklab, var(--lavender) 55%, transparent))",
+                          }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="my-1 h-1.5 w-1.5 rounded-full"
+                          style={{
+                            backgroundColor:
+                              i % 2 === 0 ? "var(--lavender)" : "var(--lilac)",
                           }}
                         />
                         <div
                           className="w-px h-8"
                           style={{
                             background:
-                              "linear-gradient(to bottom, color-mix(in oklab, var(--gold) 30%, transparent), var(--gold))",
+                              "linear-gradient(to bottom, color-mix(in oklab, var(--lilac) 55%, transparent), var(--sage))",
                           }}
                         />
                       </div>
@@ -221,12 +234,20 @@ export function HomePage() {
                 title={weddingConfig.venue.title}
               />
               <div className="relative mx-auto flex aspect-[4/5] w-full max-w-md items-center justify-center sm:max-w-lg">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-6 rounded-full blur-3xl"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(184, 169, 217, 0.22) 0%, rgba(200, 162, 200, 0.14) 45%, rgba(156, 175, 136, 0.10) 75%, transparent 100%)",
+                  }}
+                />
                 <img
                   src="/venue-badge.png"
                   alt="Ornate venue badge"
-                  className="absolute inset-0 h-full w-full object-contain"
+                  className="relative z-[1] h-full w-full object-contain"
                 />
-                <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-10 text-center">
+                <div className="absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-10 text-center">
                   <p className="text-[0.65rem] tracking-[0.5em] uppercase text-gold">Location</p>
                   <div className="gold-line mx-auto my-4 w-16" />
                   <p className="font-display italic text-xl md:text-2xl text-wax leading-tight">
@@ -259,13 +280,19 @@ export function HomePage() {
                   title={weddingConfig.attire.title}
                 />
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
-                  <div className="border-l border-gold pl-6">
+                  <div
+                    className="border-l-2 pl-6"
+                    style={{ borderColor: "var(--lavender)" }}
+                  >
                     <p className="font-display italic text-3xl text-wax">Ladies</p>
                     <p className="mt-3 font-serif text-lg text-foreground/85">
                       {weddingConfig.attire.ladies}
                     </p>
                   </div>
-                  <div className="border-l border-gold pl-6">
+                  <div
+                    className="border-l-2 pl-6"
+                    style={{ borderColor: "var(--sage)" }}
+                  >
                     <p className="font-display italic text-3xl text-wax">Gentlemen</p>
                     <p className="mt-3 font-serif text-lg text-foreground/85">
                       {weddingConfig.attire.gentlemen}
@@ -401,39 +428,52 @@ export function HomePage() {
                 collapsible
                 className="mt-8 w-full max-w-sm mx-auto text-left"
               >
-                {weddingConfig.gifts.accounts.map((group) => (
-                  <AccordionItem key={group.id} value={group.id} className="border-border">
-                    <AccordionTrigger className="font-serif text-lg italic hover:text-gold hover:no-underline">
+                {weddingConfig.gifts.accounts.map((group, groupIdx) => (
+                  <AccordionItem
+                    key={group.id}
+                    value={group.id}
+                    className="border-border"
+                  >
+                    <AccordionTrigger className="font-serif text-lg italic hover:text-sage-deep hover:no-underline">
                       {group.title}
                     </AccordionTrigger>
                     <AccordionContent className="space-y-4">
-                      {group.entries.map((fields, entryIdx) => (
-                        <div
-                          key={entryIdx}
-                          className="font-serif bg-white rounded-lg p-4 text-base text-foreground/80 space-y-1"
-                        >
-                          {fields.map((field) => {
-                            const isUrl = /^https?:\/\//i.test(field.value.trim());
-                            return (
-                              <p key={field.label}>
-                                <span className="text-gold">{field.label}:</span>{" "}
-                                {isUrl ? (
-                                  <a
-                                    href={field.value.trim()}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="italic underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
-                                  >
-                                    Click here to send gift
-                                  </a>
-                                ) : (
-                                  field.value
-                                )}
-                              </p>
-                            );
-                          })}
-                        </div>
-                      ))}
+                      {group.entries.map((fields, entryIdx) => {
+                        const accentColor =
+                          (groupIdx + entryIdx) % 3 === 0
+                            ? "var(--sage)"
+                            : (groupIdx + entryIdx) % 3 === 1
+                              ? "var(--lavender)"
+                              : "var(--lilac)";
+                        return (
+                          <div
+                            key={entryIdx}
+                            className="font-serif rounded-lg border-l-2 bg-white/85 p-4 text-base text-foreground/80 space-y-1 shadow-[0_4px_20px_rgba(107,91,142,0.06)]"
+                            style={{ borderLeftColor: accentColor }}
+                          >
+                            {fields.map((field) => {
+                              const isUrl = /^https?:\/\//i.test(field.value.trim());
+                              return (
+                                <p key={field.label}>
+                                  <span className="text-gold">{field.label}:</span>{" "}
+                                  {isUrl ? (
+                                    <a
+                                      href={field.value.trim()}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="italic underline decoration-lavender underline-offset-4 transition-colors hover:text-lavender-deep"
+                                    >
+                                      Click here to send gift
+                                    </a>
+                                  ) : (
+                                    field.value
+                                  )}
+                                </p>
+                              );
+                            })}
+                          </div>
+                        );
+                      })}
                     </AccordionContent>
                   </AccordionItem>
                 ))}
@@ -441,8 +481,15 @@ export function HomePage() {
             </section>
 
             {/* MESSAGE */}
-            <section className="py-8">
-              <div className="mx-auto max-w-3xl px-6 text-center">
+            <section className="px-6 py-8">
+              <div
+                className="mx-auto max-w-3xl rounded-2xl border px-8 py-12 text-center"
+                style={{
+                  borderColor: "color-mix(in oklab, var(--lavender) 32%, transparent)",
+                  background:
+                    "linear-gradient(135deg, rgba(156, 175, 136, 0.09) 0%, rgba(251, 248, 242, 0.85) 50%, rgba(200, 162, 200, 0.09) 100%)",
+                }}
+              >
                 <p className="font-display italic text-3xl text-wax">
                   {weddingConfig.message.title}
                 </p>
@@ -471,12 +518,22 @@ export function HomePage() {
             </section>
 
             {/* FOOTER */}
-            <footer className="border-t border-border bg-foreground py-16 text-center text-primary-foreground">
-              <p className="font-display italic text-5xl text-gold-soft">
+            <footer
+              className="border-t py-16 text-center text-primary-foreground"
+              style={{
+                borderColor: "color-mix(in oklab, var(--lavender) 30%, transparent)",
+                background:
+                  "linear-gradient(135deg, #2d332a 0%, #2a2930 52%, #332a38 100%)",
+              }}
+            >
+              <p className="font-display italic text-5xl" style={{ color: "var(--gold-soft)" }}>
                 {weddingConfig.couple.shortNames}
               </p>
-              <div className="gold-line mx-auto my-5 w-24" />
-              <p className="text-xs tracking-[0.5em] uppercase px-8 text-primary-foreground/70">
+              <div className="gold-line mx-auto my-5 w-28" />
+              <p
+                className="text-xs tracking-[0.5em] uppercase px-8"
+                style={{ color: "rgba(236, 232, 245, 0.78)" }}
+              >
                 {weddingConfig.date.footerWords}
               </p>
             </footer>

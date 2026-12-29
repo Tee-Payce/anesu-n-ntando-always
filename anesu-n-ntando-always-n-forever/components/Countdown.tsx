@@ -30,10 +30,10 @@ function useCountdown() {
 export function Countdown() {
   const { days, hours, minutes, seconds } = useCountdown();
   const items = [
-    { label: "Days", value: days },
-    { label: "Hours", value: hours },
-    { label: "Mins", value: minutes },
-    { label: "Secs", value: seconds },
+    { label: "Days", value: days, accent: "var(--sage)", tint: "rgba(156, 175, 136, 0.09)" },
+    { label: "Hours", value: hours, accent: "var(--lavender)", tint: "rgba(184, 169, 217, 0.10)" },
+    { label: "Mins", value: minutes, accent: "var(--lilac)", tint: "rgba(200, 162, 200, 0.09)" },
+    { label: "Secs", value: seconds, accent: "var(--sage)", tint: "rgba(156, 175, 136, 0.09)" },
   ];
 
   return (
@@ -41,7 +41,11 @@ export function Countdown() {
       {items.map((it) => (
         <div
           key={it.label}
-          className="flex flex-col items-center bg-ivory/50 backdrop-blur-sm py-4 sm:py-5 md:py-6"
+          className="flex flex-col items-center rounded-sm border-t backdrop-blur-sm py-4 sm:py-5 md:py-6"
+          style={{
+            backgroundColor: `color-mix(in oklab, var(--ivory) 78%, ${it.tint})`,
+            borderTopColor: `color-mix(in oklab, ${it.accent} 65%, transparent)`,
+          }}
         >
           <span
             className="font-display tabular-nums leading-none text-3xl sm:text-4xl md:text-6xl"

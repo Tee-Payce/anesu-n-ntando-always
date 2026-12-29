@@ -33,7 +33,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     <AnimatePresence>
       {!done && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
+          style={{
+            backgroundColor: "var(--background)",
+            backgroundImage:
+              "radial-gradient(circle at 25% 30%, rgba(156, 175, 136, 0.14), transparent 46%), radial-gradient(circle at 75% 70%, rgba(184, 169, 217, 0.16), transparent 46%), radial-gradient(circle at 70% 25%, rgba(200, 162, 200, 0.12), transparent 42%)",
+          }}
           exit={{ opacity: 0, scale: 1.05 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
         >
@@ -103,33 +108,37 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               </motion.div>
 
               {/* Orbiting dots */}
-              {[0, 60, 120, 180, 240, 300].map((angle, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-1.5 h-1.5 rounded-full"
-                  style={{
-                    backgroundColor: "var(--gold)",
-                    top: "50%",
-                    left: "50%",
-                    transformOrigin: "0 0",
-                  }}
-                  animate={{ rotate: [angle, angle + 360] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
-                >
-                  <div
+              {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+                const dotColor =
+                  i % 3 === 0 ? "var(--sage)" : i % 3 === 1 ? "var(--lavender)" : "var(--lilac)";
+                return (
+                  <motion.div
+                    key={i}
+                    className="absolute w-1.5 h-1.5 rounded-full"
                     style={{
-                      position: "absolute",
-                      width: 6,
-                      height: 6,
-                      borderRadius: "50%",
-                      backgroundColor: "var(--gold)",
-                      top: `-${Math.sin((angle * Math.PI) / 180) * 60 + 3}px`,
-                      left: `${Math.cos((angle * Math.PI) / 180) * 60 - 3}px`,
-                      opacity: 0.5 + i * 0.08,
+                      backgroundColor: dotColor,
+                      top: "50%",
+                      left: "50%",
+                      transformOrigin: "0 0",
                     }}
-                  />
-                </motion.div>
-              ))}
+                    animate={{ rotate: [angle, angle + 360] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
+                  >
+                    <div
+                      style={{
+                        position: "absolute",
+                        width: 6,
+                        height: 6,
+                        borderRadius: "50%",
+                        backgroundColor: dotColor,
+                        top: `-${Math.sin((angle * Math.PI) / 180) * 60 + 3}px`,
+                        left: `${Math.cos((angle * Math.PI) / 180) * 60 - 3}px`,
+                        opacity: 0.65 + i * 0.05,
+                      }}
+                    />
+                  </motion.div>
+                );
+              })}
             </div>
 
             {/* Names */}
@@ -169,9 +178,10 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 <motion.div
                   className="h-full rounded-full"
                   style={{
-                    background: "linear-gradient(90deg, var(--gold), var(--gold-soft))",
+                    background:
+                      "linear-gradient(90deg, var(--sage), var(--lavender), var(--lilac))",
                     width: `${Math.min(progress, 100)}%`,
-                    boxShadow: "0 0 8px color-mix(in oklab, var(--gold) 60%, transparent)",
+                    boxShadow: "0 0 8px rgba(184, 169, 217, 0.5)",
                   }}
                   transition={{ duration: 0.1 }}
                 />

@@ -342,6 +342,14 @@ export function PhotoCarousel({ photos, coupleName, monogram }: PhotoCarouselPro
           <div className="flex items-center justify-center gap-2.5">
             {photos.map((photo, i) => {
               const isCurrent = i === active;
+              const activeTint =
+                i % 3 === 0 ? "var(--sage-deep)" : i % 3 === 1 ? "var(--lavender-deep)" : "var(--lilac-deep)";
+              const idleTint =
+                i % 3 === 0
+                  ? "rgba(156, 175, 136, 0.45)"
+                  : i % 3 === 1
+                    ? "rgba(184, 169, 217, 0.48)"
+                    : "rgba(200, 162, 200, 0.48)";
               return (
                 <button
                   key={photo.label + i}
@@ -351,9 +359,7 @@ export function PhotoCarousel({ photos, coupleName, monogram }: PhotoCarouselPro
                   className="h-2 rounded-full transition-all duration-300 cursor-pointer"
                   style={{
                     width: isCurrent ? "1.75rem" : "0.5rem",
-                    backgroundColor: isCurrent
-                      ? "var(--gold)"
-                      : "color-mix(in oklab, var(--gold) 35%, transparent)",
+                    backgroundColor: isCurrent ? activeTint : idleTint,
                   }}
                 />
               );

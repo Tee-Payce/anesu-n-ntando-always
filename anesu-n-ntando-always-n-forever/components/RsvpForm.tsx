@@ -77,7 +77,14 @@ export function RsvpForm() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-xl border border-gold/40 bg-ivory/50 px-8 py-14 text-center">
+      <div
+        className="mx-auto max-w-xl rounded-xl border px-8 py-14 text-center"
+        style={{
+          borderColor: "color-mix(in oklab, var(--lavender) 45%, transparent)",
+          background:
+            "linear-gradient(135deg, rgba(156, 175, 136, 0.10) 0%, rgba(251, 248, 242, 0.9) 55%, rgba(200, 162, 200, 0.10) 100%)",
+        }}
+      >
         <p className="script text-4xl text-wax">With gratitude</p>
         <div className="gold-line mx-auto my-5 w-16" />
         <p className="text-base text-foreground/80">
@@ -89,7 +96,7 @@ export function RsvpForm() {
   }
 
   const field =
-    "w-full border-0 border-b border-border bg-transparent px-1 py-3 text-base focus:border-gold focus:outline-none placeholder:text-muted-foreground/60 disabled:opacity-50";
+    "w-full border-0 border-b border-border bg-transparent px-1 py-3 text-base transition-colors focus:border-lavender-deep/70 focus:outline-none placeholder:text-muted-foreground/60 disabled:opacity-50";
   const label =
     "block text-[0.7rem] tracking-[0.3em] uppercase text-muted-foreground mb-1";
 
@@ -118,11 +125,26 @@ export function RsvpForm() {
                 onClick={() => setAttendance(v)}
                 disabled={loading}
                 aria-pressed={isSelected}
-                className={`flex-1 rounded-full border px-5 py-3 text-[0.7rem] tracking-[0.28em] uppercase transition-colors duration-200 cursor-pointer disabled:opacity-50 ${
+                className="flex-1 rounded-full border px-5 py-3 text-[0.7rem] tracking-[0.28em] uppercase transition-colors duration-200 cursor-pointer disabled:opacity-50"
+                style={
                   isSelected
-                    ? "border-gold bg-gold/10 text-foreground"
-                    : "border-border bg-transparent text-muted-foreground hover:border-gold/60 hover:text-foreground"
-                }`}
+                    ? isAccept
+                      ? {
+                          borderColor: "var(--sage-deep)",
+                          backgroundColor: "rgba(156, 175, 136, 0.16)",
+                          color: "var(--foreground)",
+                        }
+                      : {
+                          borderColor: "var(--lilac-deep)",
+                          backgroundColor: "rgba(200, 162, 200, 0.16)",
+                          color: "var(--foreground)",
+                        }
+                    : {
+                        borderColor: "var(--border)",
+                        backgroundColor: "transparent",
+                        color: "var(--muted-foreground)",
+                      }
+                }
               >
                 {isAccept ? "Joyfully Accept" : "Regretfully Decline"}
               </button>
