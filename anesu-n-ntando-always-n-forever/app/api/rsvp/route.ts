@@ -10,6 +10,7 @@ const schema = z.object({
   contact: z.string().trim().min(5).max(150),
   dietary: z.string().trim().max(300).optional().or(z.literal("")),
   song: z.string().trim().max(150).optional().or(z.literal("")),
+  message: z.string().trim().max(1000).optional().or(z.literal("")),
 });
 
 export async function GET(req: NextRequest) {
@@ -57,6 +58,7 @@ export async function POST(req: NextRequest) {
       contact: d.contact,
       dietary: d.dietary || null,
       song: d.song || null,
+      message: d.message || null,
     });
 
     try {
@@ -67,6 +69,7 @@ export async function POST(req: NextRequest) {
         contact: d.contact,
         dietary: d.dietary || null,
         song: d.song || null,
+        message: d.message || null,
       });
       console.log("[email] Sent successfully");
     } catch (emailErr) {

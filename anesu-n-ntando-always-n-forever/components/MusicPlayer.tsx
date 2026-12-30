@@ -1,54 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 
 interface MusicPlayerProps {
-  autoPlay?: boolean;
+  playing: boolean;
+  onToggle: () => void;
 }
 
-export function MusicPlayer({ autoPlay = false }: MusicPlayerProps) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const audio = new Audio("/background-music.mp3");
-    audio.loop = true;
-    audio.volume = 0.5;
-    audioRef.current = audio;
-    return () => {
-      audio.pause();
-      audio.src = "";
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!autoPlay) return;
-    audioRef.current
-      ?.play()
-      .then(() => setPlaying(true))
-      .catch(() => {
-        setPlaying(false);
-      });
-  }, [autoPlay]);
-
-  const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (playing) {
-      audio.pause();
-      setPlaying(false);
-    } else {
-      audio
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
-    }
-  };
-
+export function MusicPlayer({ playing, onToggle }: MusicPlayerProps) {
   return (
     <motion.button
-      onClick={toggle}
+      onClick={onToggle}
       aria-label={playing ? "Mute music" : "Play music"}
       className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full cursor-pointer"
       style={{
@@ -103,4 +65,3 @@ function SpeakerOff() {
     </svg>
   );
 }
-

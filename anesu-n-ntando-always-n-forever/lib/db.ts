@@ -27,14 +27,15 @@ export interface Rsvp {
   contact: string;
   dietary: string | null;
   song: string | null;
+  message: string | null;
   submitted_at: string;
 }
 
 export async function insertRsvp(data: Omit<Rsvp, "id" | "submitted_at">) {
   const sql = getDb();
   const rows = await sql<{ id: number }[]>`
-    INSERT INTO rsvps (full_name, attendance, partner_name, contact, dietary, song)
-    VALUES (${data.full_name}, ${data.attendance}, ${data.partner_name}, ${data.contact}, ${data.dietary}, ${data.song})
+    INSERT INTO rsvps (full_name, attendance, partner_name, contact, dietary, song, message)
+    VALUES (${data.full_name}, ${data.attendance}, ${data.partner_name}, ${data.contact}, ${data.dietary}, ${data.song}, ${data.message})
     RETURNING id
   `;
   return rows[0];

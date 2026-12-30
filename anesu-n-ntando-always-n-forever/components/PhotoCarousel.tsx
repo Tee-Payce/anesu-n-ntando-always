@@ -39,11 +39,11 @@ function OrnateOvalOverlay() {
     >
       <defs>
         <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#9c7a2c" />
-          <stop offset="30%" stopColor="#e6cf8b" />
-          <stop offset="55%" stopColor="#c9a84c" />
-          <stop offset="80%" stopColor="#f0dca0" />
-          <stop offset="100%" stopColor="#8b6914" />
+          <stop offset="0%" stopColor="#cfc5b7" />
+          <stop offset="30%" stopColor="#f4eee5" />
+          <stop offset="55%" stopColor="#d9cfc1" />
+          <stop offset="80%" stopColor="#fbf8f2" />
+          <stop offset="100%" stopColor="#c4b8a8" />
         </linearGradient>
       </defs>
 
@@ -53,9 +53,9 @@ function OrnateOvalOverlay() {
         cy="240"
         rx="168"
         ry="226"
-        stroke={strokeUrl}
+        stroke="#cbbfae"
         strokeWidth="1.2"
-        opacity="0.7"
+        opacity="0.78"
       />
 
       {/* Beaded / pearl inner oval */}
@@ -64,11 +64,11 @@ function OrnateOvalOverlay() {
         cy="240"
         rx="161"
         ry="219"
-        stroke={strokeUrl}
-        strokeWidth="1.4"
+        stroke="#ffffff"
+        strokeWidth="1.8"
         strokeDasharray="1.5 7.5"
         strokeLinecap="round"
-        opacity="0.85"
+        opacity="0.95"
       />
 
       {/* Top crest flourish */}
@@ -254,24 +254,24 @@ export function PhotoCarousel({ photos, coupleName, monogram }: PhotoCarouselPro
                 {/* Outer ornate SVG filigree border & pole crests */}
                 <OrnateOvalOverlay />
 
-                {/* Sculpted metallic gold bezel */}
+                {/* Sculpted ivory pearl bezel */}
                 <div
                   className="h-full w-full rounded-full p-[9px] sm:p-[11px]"
                   style={{
                     background:
-                      "linear-gradient(135deg, #c9a84c 0%, #f5e6a3 32%, #d4af37 52%, #b58d33 74%, #8b6914 100%)",
+                      "linear-gradient(135deg, #fdfbf7 0%, #f1eadf 34%, #faf7f1 56%, #e7ddd0 78%, #d7ccbc 100%)",
                     boxShadow: isCenter
-                      ? "0 24px 56px rgba(120, 90, 28, 0.24), inset 0 1px 2px rgba(255,248,215,0.7), inset 0 -2px 6px rgba(90,65,15,0.35)"
-                      : "0 12px 28px rgba(120, 90, 28, 0.14), inset 0 1px 2px rgba(255,248,215,0.5)",
+                      ? "0 24px 56px rgba(124, 111, 96, 0.22), inset 0 1px 2px rgba(255,255,255,0.92), inset 0 -2px 6px rgba(140,126,110,0.22)"
+                      : "0 12px 28px rgba(124, 111, 96, 0.14), inset 0 1px 2px rgba(255,255,255,0.8)",
                   }}
                 >
                   {/* Warm ivory cameo mat */}
                   <div className="h-full w-full rounded-full bg-ivory p-[5px] sm:p-[6px]">
-                    {/* Delicate inner gold pinstripe */}
+                    {/* Delicate inner ivory pinstripe */}
                     <div
                       className="h-full w-full rounded-full p-[3px]"
                       style={{
-                        border: "1px solid rgba(201,168,76,0.65)",
+                        border: "1px solid rgba(203,191,174,0.72)",
                       }}
                     >
                       {/* Oval-clipped photo or monogram placeholder */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MapPin } from "lucide-react";
 import { LoadingScreen } from "@/components/LoadingScreen";
@@ -17,7 +17,44 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 // import FloatingCupid from "@/components/FloatingCupid";
 import { PhotoCarousel } from "@/components/PhotoCarousel";
+import { HeartScratchReveal } from "@/components/HeartScratchReveal";
+import { LoveStoryBook } from "@/components/LoveStoryBook";
+import { LoveInFramesGallery } from "@/components/LoveInFramesGallery";
 import { weddingConfig } from "@/lib/wedding-config";
+
+function WelcomeNamesGraphic({
+  src,
+  fallbackText,
+}: {
+  src: string;
+  fallbackText: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="mx-auto my-6 flex max-w-md flex-col items-center justify-center rounded-xl border border-lavender/35 bg-ivory/60 px-8 py-8">
+        <p className="font-display italic text-4xl sm:text-5xl text-foreground">
+          {fallbackText}
+        </p>
+        <p className="mt-2 text-[0.62rem] uppercase tracking-[0.3em] text-muted-foreground">
+          Add public/names-pic.jpeg to display your calligraphy image
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="my-6 flex justify-center">
+      <img
+        src={src}
+        alt={fallbackText}
+        onError={() => setFailed(true)}
+        className="w-full max-w-md object-contain mix-blend-multiply"
+      />
+    </div>
+  );
+}
 
 function SectionHeading({ eyebrow, title }: { eyebrow?: string; title: string }) {
   return (
@@ -33,9 +70,42 @@ function SectionHeading({ eyebrow, title }: { eyebrow?: string; title: string })
 
 export function HomePage() {
   const [phase, setPhase] = useState<"loading" | "envelope" | "site">("loading");
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const startMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.5;
+    audio
+      .play()
+      .then(() => setMusicPlaying(true))
+      .catch(() => setMusicPlaying(false));
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (musicPlaying) {
+      audio.pause();
+      setMusicPlaying(false);
+    } else {
+      startMusic();
+    }
+  };
 
   return (
     <>
+      {/* Shared audio element — starts synchronously on envelope click for reliable autoplay */}
+      <audio
+        ref={audioRef}
+        src="/background_music4.mp3"
+        loop
+        preload="auto"
+        onPlay={() => setMusicPlaying(true)}
+        onPause={() => setMusicPlaying(false)}
+      />
+
       {/* <FloatingCupid /> */}
       <Toaster position="top-center" />
 
@@ -47,13 +117,13 @@ export function HomePage() {
 
       <AnimatePresence>
         {phase === "envelope" && (
-          <Envelope onOpen={() => setPhase("site")} />
+          <Envelope onOpenStart={startMusic} onOpen={() => setPhase("site")} />
         )}
       </AnimatePresence>
 
       {phase === "site" && (
         <>
-          <MusicPlayer autoPlay />
+          <MusicPlayer playing={musicPlaying} onToggle={toggleMusic} />
           <motion.main
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,91 +155,117 @@ export function HomePage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.4, duration: 1 }}
-                    className="mb-1 text-[0.42rem] sm:text-[0.48rem] tracking-[0.45em] uppercase w-50"
+                    className="mb-4 text-[0.58rem] sm:text-[0.65rem] tracking-[0.42em] uppercase"
                     style={{ color: "#7A6A55" }}
                   >
-                    {/* {weddingConfig.date.eyebrow} */}
-                    I have found the one whom my soul loves.
+                    {weddingConfig.hero.eyebrow}
                   </motion.p>
 
                   <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6, duration: 1.2 }}
-                    className="font-display italic text-md sm:text-md md:text-[1.6rem] leading-tight"
+                    transition={{ delay: 0.65, duration: 1.2 }}
+                    className="font-display italic text-4xl sm:text-5xl leading-tight"
                     style={{ color: "#3B3A2E" }}
                   >
-                    {weddingConfig.couple.fullNames.partnerOne}
-                    <span className="mx-2 text-lg sm:text-md" style={{ color: "#5B6142" }}>
-                      &amp;
-                    </span>
-                    {weddingConfig.couple.fullNames.partnerTwo}
+                    {weddingConfig.couple.shortNames}
                   </motion.h1>
 
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ delay: 1.1, duration: 1 }}
-                    className="gold-line my-5 w-28 sm:w-36"
+                    className="gold-line my-6 w-28 sm:w-36"
                   />
 
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 1.3, duration: 1 }}
-                    className="font-serif text-sm sm:text-base font-semibold italic"
+                    transition={{ delay: 1.35, duration: 1 }}
+                    className="font-serif text-sm sm:text-base tracking-[0.18em] uppercase"
                     style={{ color: "#4A4A3A" }}
                   >
-                    {weddingConfig.story.heading}
+                    {weddingConfig.date.display}
                   </motion.p>
-
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.5, duration: 1 }}
-                    className="mt-1 space-y-3 font-serif text-[0.62rem] sm:text-[0.72rem] leading-relaxed"
-                    style={{ color: "#4A4A3A" }}
-                  >
-                    {weddingConfig.story.paragraphs.map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </motion.div>
 
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 1.8, duration: 1 }}
-                    className="mt-1 font-semibold text-[0.45rem] tracking-[0.4em] uppercase w-40"
-                    style={{ color: "#7A7A6A" }}
+                    transition={{ delay: 1.6, duration: 1 }}
+                    className="mt-2 font-serif italic text-sm sm:text-base"
+                    style={{ color: "#7A6A55" }}
                   >
-                    {weddingConfig.story.scripture}
+                    {weddingConfig.hero.location}
                   </motion.p>
                 </div>
               </div>
             </section>
 
-            {/* COUNTDOWN & SCHEDULE */}
-            <section className="mx-auto max-w-4xl px-6 py-8">
-              <div className="mt-8 w-full text-center mb-5">
-                <p className="mb-4 text-[0.7rem] tracking-[0.5em] uppercase text-gold">
-                  Counting the days
-                </p>
-                <p className="text-[0.7rem] tracking-[0.5em] uppercase text-gold">to</p>
-                <p className="mt-1 font-display text-3xl italic text-foreground">
-                  {weddingConfig.date.display}
-                </p>
-              </div>
-              <div className="flex justify-center">
-                <Countdown />
-              </div>
-              <div className="mt-5 flex justify-center">
+            {/* COUNTDOWN — Framed with user-provided /countdown-frame.png */}
+            <section className="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-6">
+              <div className="relative mx-auto flex w-full max-w-[460px] sm:max-w-[540px] aspect-[1018/991] items-center justify-center">
                 <img
-                  src="/center-piece.png"
-                  alt="String lights decoration"
-                  className="w-full object-contain mb-10"
+                  src={weddingConfig.countdown.frameImage}
+                  alt=""
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain drop-shadow-[0_18px_40px_rgba(110,95,120,0.12)]"
+                />
+                <div className="relative z-10 flex w-full flex-col items-center justify-center px-[18%] py-[18%] text-center">
+                  <p className="mb-1 text-[0.58rem] sm:text-[0.68rem] tracking-[0.42em] uppercase text-gold">
+                    {weddingConfig.countdown.eyebrowTop}
+                  </p>
+                  <p className="text-[0.55rem] sm:text-[0.62rem] tracking-[0.42em] uppercase text-gold">
+                    {weddingConfig.countdown.eyebrowMiddle}
+                  </p>
+                  <p className="mt-1.5 mb-5 font-display text-2xl sm:text-3xl italic text-foreground">
+                    {weddingConfig.date.display}
+                  </p>
+                  <Countdown framed />
+                </div>
+              </div>
+            </section>
+
+            {/* WELCOME */}
+            <section className="mx-auto max-w-3xl px-6 py-12 text-center">
+              <SectionHeading
+
+                title=""
+                eyebrow={weddingConfig.welcome.eyebrow}
+              />
+
+              <WelcomeNamesGraphic
+                src={weddingConfig.welcome.namesImage}
+                fallbackText={weddingConfig.couple.shortNames}
+              />
+
+              <p className="mx-auto mt-2 max-w-lg font-serif text-base sm:text-lg leading-relaxed text-foreground/85">
+                {weddingConfig.welcome.statement}
+              </p>
+              <p className="mt-3 font-display italic text-2xl sm:text-3xl text-sage-deep">
+                on {weddingConfig.date.display}
+              </p>
+
+              <div className="gold-line mx-auto my-7 w-24" />
+
+              <blockquote className="mx-auto max-w-md">
+                <p className="font-serif italic text-base sm:text-lg text-foreground/80">
+                  {weddingConfig.welcome.verse}
+                </p>
+                <cite className="mt-2 block not-italic text-[0.65rem] tracking-[0.4em] uppercase text-lavender-deep">
+                  {weddingConfig.welcome.verseRef}
+                </cite>
+              </blockquote>
+
+              <div className="mt-10 flex justify-center">
+                <img
+                  src={weddingConfig.welcome.centerPieceImage}
+                  alt="Decorative floral centerpiece"
+                  className="w-full max-w-xs sm:max-w-sm object-contain"
                 />
               </div>
+            </section>
 
+            {/* SCHEDULE / PROGRAM */}
+            <section className="mx-auto max-w-4xl px-6 py-8">
               <SectionHeading eyebrow={weddingConfig.date.eyebrow} title="Schedule of the Day" />
 
               <div className="relative mx-auto max-w-sm">
@@ -223,6 +319,48 @@ export function HomePage() {
                   src="/lav-flower.png"
                   alt="Floral decoration"
                   className="w-full max-w-md object-contain"
+                />
+              </div>
+            </section>
+
+            {/* HEART SCRATCH-TO-REVEAL */}
+            <section className="mx-auto max-w-3xl px-6 py-12 text-center">
+              <SectionHeading
+                eyebrow={weddingConfig.heartReveal.eyebrow}
+                title={weddingConfig.heartReveal.title}
+              />
+              <HeartScratchReveal
+                imageSrc={weddingConfig.heartReveal.image}
+                alt={weddingConfig.couple.shortNames}
+                prompt={weddingConfig.heartReveal.prompt}
+              />
+            </section>
+
+            {/* OUR LOVE STORY BOOK */}
+            <section className="mx-auto max-w-3xl px-6 py-12 text-center">
+              <SectionHeading
+                eyebrow={weddingConfig.story.eyebrow}
+                title={weddingConfig.story.heading}
+              />
+              <LoveStoryBook
+                closedBookImage={weddingConfig.story.closedBookImage}
+                openBookImage={weddingConfig.story.openBookImage}
+                tapPrompt={weddingConfig.story.tapPrompt}
+                paragraphs={weddingConfig.story.paragraphs}
+              // scripture={weddingConfig.story.scripture}
+              />
+            </section>
+
+            {/* PHOTOGRAPHS */}
+            <section className="mx-auto max-w-6xl px-0 sm:px-6 py-10 text-center">
+              <div className="px-6 sm:px-0">
+                <SectionHeading eyebrow="Our Memories" title="From the Days We Met" />
+              </div>
+              <div className="mt-6">
+                <PhotoCarousel
+                  photos={weddingConfig.photos}
+                  coupleName={weddingConfig.couple.shortNames}
+                  monogram={weddingConfig.couple.monogram}
                 />
               </div>
             </section>
@@ -284,7 +422,7 @@ export function HomePage() {
                     className="border-l-2 pl-6"
                     style={{ borderColor: "var(--lavender)" }}
                   >
-                    <p className="font-display italic text-3xl text-wax">Ladies</p>
+                    {/* <p className="font-display italic text-3xl text-wax">Ladies</p> */}
                     <p className="mt-3 font-serif text-lg text-foreground/85">
                       {weddingConfig.attire.ladies}
                     </p>
@@ -293,8 +431,8 @@ export function HomePage() {
                     className="border-l-2 pl-6"
                     style={{ borderColor: "var(--sage)" }}
                   >
-                    <p className="font-display italic text-3xl text-wax">Gentlemen</p>
-                    <p className="mt-3 font-serif text-lg text-foreground/85">
+                    {/* <p className="font-display italic text-3xl text-wax">Gentlemen</p> */}
+                    <p className="mt-3 font-serif text-sm text-foreground/85">
                       {weddingConfig.attire.gentlemen}
                     </p>
                   </div>
@@ -306,51 +444,52 @@ export function HomePage() {
                     Wedding Palette
                   </p>
                   <div className="gold-line mx-auto mt-3 mb-8 w-20" />
-                  <div className="flex flex-wrap items-start justify-center gap-8 sm:gap-12">
+                  <div className="flex flex-wrap items-start justify-center gap-5 sm:gap-8">
                     {weddingConfig.attire.colors.map((color) => (
                       <div
                         key={color.name}
                         className="flex flex-col items-center"
                       >
-                        {/* Outer hairline ring */}
-                        <div className="relative rounded-full border border-gold/45 p-2 shadow-[0_8px_28px_rgba(180,140,40,0.14)]">
-                          {/* Subtle top & bottom accent dots */}
+                        {/* Outer hairline ivory ring */}
+                        <div className="relative rounded-full border border-[#cfc5b7] p-1.5 shadow-[0_6px_20px_rgba(124,111,96,0.12)]">
+                          {/* Subtle top & bottom pearl accent dots */}
                           <span
-                            className="pointer-events-none absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
-                            style={{ backgroundColor: "var(--gold)" }}
+                            className="pointer-events-none absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-[#cfc5b7] bg-[#faf7f1]"
                           />
                           <span
-                            className="pointer-events-none absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
-                            style={{ backgroundColor: "var(--gold)" }}
+                            className="pointer-events-none absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-[#cfc5b7] bg-[#faf7f1]"
                           />
 
-                          {/* Metallic gold bezel */}
+                          {/* Sculpted ivory pearl bezel */}
                           <div
-                            className="rounded-full p-[5px]"
+                            className="rounded-full p-[4px]"
                             style={{
                               background:
-                                "linear-gradient(135deg, #c9a84c 0%, #f5e6a3 38%, #c9a84c 62%, #8b6914 100%)",
+                                "linear-gradient(135deg, #fdfbf7 0%, #f1eadf 36%, #faf7f1 60%, #e0d6c8 100%)",
                               boxShadow:
-                                "inset 0 0 0 1px rgba(255,235,150,0.45), 0 2px 10px rgba(90,70,45,0.15)",
+                                "inset 0 0 0 1px rgba(255,255,255,0.85), 0 2px 8px rgba(124,111,96,0.14)",
                             }}
                           >
                             {/* Ivory inner mat */}
-                            <div className="rounded-full bg-ivory p-[3px]">
+                            <div className="rounded-full bg-ivory p-[2px]">
                               {/* Color swatch circle */}
                               <div
-                                className="h-20 w-20 sm:h-24 sm:w-24 rounded-full"
+                                className="h-14 w-14 sm:h-16 sm:w-16 rounded-full"
                                 role="img"
                                 aria-label={color.name}
                                 style={{
-                                  background: `radial-gradient(circle at 32% 28%, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 56%), ${color.hex}`,
-                                  boxShadow: "inset 0 -6px 14px rgba(0,0,0,0.12)",
+                                  background: `radial-gradient(circle at 32% 28%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 56%), ${color.hex}`,
+                                  boxShadow:
+                                    color.name.toLowerCase() === "ivory"
+                                      ? "inset 0 0 0 1px rgba(190,178,162,0.55), inset 0 -4px 10px rgba(140,126,110,0.12)"
+                                      : "inset 0 -5px 12px rgba(0,0,0,0.14)",
                                 }}
                               />
                             </div>
                           </div>
                         </div>
 
-                        <p className="mt-4 font-display italic text-xl text-foreground">
+                        <p className="mt-3 font-display italic text-lg text-foreground">
                           {color.name}
                         </p>
                       </div>
@@ -364,7 +503,7 @@ export function HomePage() {
                       style={{ top: "50%" }}
                     />
                     <img
-                      src="/dress-code-3.png"
+                      src="/dress-example.png"
                       alt="Dress code illustration"
                       className="relative w-full object-contain"
                     />
@@ -373,52 +512,34 @@ export function HomePage() {
               </div>
             </section>
 
-            {/* PHOTOGRAPHS */}
-            <section className="mx-auto max-w-6xl px-0 sm:px-6 py-10 text-center">
-              <div className="px-6 sm:px-0">
-                <SectionHeading eyebrow="Memories" title="Our Forever Begins Now" />
-              </div>
-              <div className="mt-6">
-                <PhotoCarousel
-                  photos={weddingConfig.photos}
-                  coupleName={weddingConfig.couple.shortNames}
-                  monogram={weddingConfig.couple.monogram}
-                />
-              </div>
+
+            {/* FAQ */}
+            <section className="mx-auto max-w-3xl px-6 py-24">
+              <SectionHeading eyebrow="Good to Know" title="Frequently Asked" />
+              <Accordion type="single" collapsible className="w-full">
+                {weddingConfig.faq.map((item, i) => (
+                  <AccordionItem key={i} value={`item-${i}`} className="border-border">
+                    <AccordionTrigger className="text-left font-serif text-lg italic hover:text-gold hover:no-underline">
+                      {item.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="font-serif text-base text-foreground/80">
+                      {item.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </section>
 
-            {/* RSVP */}
-            <section id="rsvp" className="py-12">
-              <div className="mx-auto max-w-3xl px-6">
-                <SectionHeading eyebrow="Kindly Respond" title="RSVP" />
-                <p className="mb-4 text-center font-serif text-md text-foreground/80">
-                  Nothing would make us happier than celebrating this day surrounded by our favorite people. Please let us know whether you will be able to join us by {" "}
-                  <span className="text-gold">{weddingConfig.date.rsvpDeadline}</span>.
-                </p>
-                {/* <p className="mb-4 text-center text-sm italic text-muted-foreground">
-                  Each invitation includes named guests. Where a plus-one is included, this will be
-                  indicated on your invitation.
-                </p> */}
-                <p className="mb-10 text-center text-sm italic text-muted-foreground">
-                  If you are unable to attend, we would still love to hear from you. Please let us
-                  know by filling out the RSVP form, as this helps us with our planning.{" "}
-                  <strong className="font-medium text-foreground/85">
-                    Please be aware the wedding is strictly by invitation.
-                  </strong>
-                </p>
-                <RsvpForm />
-              </div>
-            </section>
 
             {/* GIFTS */}
             <section className="mx-auto max-w-3xl px-6 py-12 text-center">
-              <div className="flex justify-center">
+              {/* <div className="flex justify-center">
                 <img
                   src="/envelope5.png"
                   alt="Embroidered gift envelope"
                   className="w-full max-w-md object-contain"
                 />
-              </div>
+              </div> */}
               <SectionHeading eyebrow="With Gratitude" title="Gifts" />
               <p className="font-serif text-lg italic text-foreground/80">
                 {weddingConfig.gifts.intro}
@@ -480,6 +601,33 @@ export function HomePage() {
               </Accordion>
             </section>
 
+
+
+
+
+            {/* RSVP */}
+            <section id="rsvp" className="py-12">
+              <div className="mx-auto max-w-3xl px-6">
+                <SectionHeading eyebrow="Kindly Respond" title="RSVP" />
+                <p className="mb-4 text-center font-serif text-md text-foreground/80">
+                  Nothing would make us happier than celebrating this day surrounded by our favorite people. Please let us know whether you will be able to join us by {" "}
+                  <span className="text-gold">{weddingConfig.date.rsvpDeadline}</span>.
+                </p>
+                {/* <p className="mb-4 text-center text-sm italic text-muted-foreground">
+                  Each invitation includes named guests. Where a plus-one is included, this will be
+                  indicated on your invitation.
+                </p> */}
+                <p className="mb-10 text-center text-sm italic text-muted-foreground">
+                  If you are unable to attend, we would still love to hear from you. Please let us
+                  know by filling out the RSVP form, as this helps us with our planning.{" "}
+                  <strong className="font-medium text-foreground/85">
+                    Please be aware the wedding is strictly by invitation.
+                  </strong>
+                </p>
+                <RsvpForm />
+              </div>
+            </section>
+
             {/* MESSAGE */}
             <section className="px-6 py-8">
               <div
@@ -500,21 +648,13 @@ export function HomePage() {
               </div>
             </section>
 
-            {/* FAQ */}
-            <section className="mx-auto max-w-3xl px-6 py-24">
-              <SectionHeading eyebrow="Good to Know" title="Frequently Asked" />
-              <Accordion type="single" collapsible className="w-full">
-                {weddingConfig.faq.map((item, i) => (
-                  <AccordionItem key={i} value={`item-${i}`} className="border-border">
-                    <AccordionTrigger className="text-left font-serif text-lg italic hover:text-gold hover:no-underline">
-                      {item.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="font-serif text-base text-foreground/80">
-                      {item.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+            {/* LOVE IN FRAMES */}
+            <section className="mx-auto max-w-4xl px-5 sm:px-6 pt-12 pb-20 text-center">
+              <SectionHeading
+                eyebrow={weddingConfig.loveInFrames.eyebrow}
+                title={weddingConfig.loveInFrames.title}
+              />
+              <LoveInFramesGallery items={weddingConfig.loveInFrames.photos} />
             </section>
 
             {/* FOOTER */}

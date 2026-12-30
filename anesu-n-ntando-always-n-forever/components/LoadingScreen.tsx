@@ -79,14 +79,14 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
               />
 
-              {/* Gold disc */}
+              {/* Purple monogram disc */}
               <motion.div
                 className="w-24 h-24 rounded-full flex items-center justify-center"
                 style={{
                   background:
-                    "linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 50%, oklch(0.62 0.09 78) 100%)",
+                    "linear-gradient(135deg, var(--lavender-deep) 0%, var(--lavender) 52%, var(--lilac-deep) 100%)",
                   boxShadow:
-                    "0 0 40px color-mix(in oklab, var(--gold) 40%, transparent), inset 0 1px 1px rgba(255,255,255,0.3)",
+                    "0 0 40px rgba(107, 91, 142, 0.35), inset 0 1px 1px rgba(255,255,255,0.35)",
                 }}
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}

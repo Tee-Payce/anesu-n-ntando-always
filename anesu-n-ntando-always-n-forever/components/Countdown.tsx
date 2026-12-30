@@ -27,7 +27,7 @@ function useCountdown() {
   };
 }
 
-export function Countdown() {
+export function Countdown({ framed = false }: { framed?: boolean }) {
   const { days, hours, minutes, seconds } = useCountdown();
   const items = [
     { label: "Days", value: days, accent: "var(--sage)", tint: "rgba(156, 175, 136, 0.09)" },
@@ -37,24 +37,44 @@ export function Countdown() {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-8 w-full max-w-lg mx-auto">
+    <div
+      className={
+        framed
+          ? "grid grid-cols-4 gap-1.5 sm:gap-3 w-full max-w-[340px] sm:max-w-[400px] mx-auto"
+          : "grid grid-cols-4 gap-2 sm:gap-4 md:gap-8 w-full max-w-lg mx-auto"
+      }
+    >
       {items.map((it) => (
         <div
           key={it.label}
-          className="flex flex-col items-center rounded-sm border-t backdrop-blur-sm py-4 sm:py-5 md:py-6"
+          className={
+            framed
+              ? "flex flex-col items-center rounded-sm border-t py-2 sm:py-3"
+              : "flex flex-col items-center rounded-sm border-t backdrop-blur-sm py-4 sm:py-5 md:py-6"
+          }
           style={{
-            backgroundColor: `color-mix(in oklab, var(--ivory) 78%, ${it.tint})`,
+            backgroundColor: framed
+              ? `color-mix(in oklab, rgba(255,252,247,0.45) 75%, ${it.tint})`
+              : `color-mix(in oklab, var(--ivory) 78%, ${it.tint})`,
             borderTopColor: `color-mix(in oklab, ${it.accent} 65%, transparent)`,
           }}
         >
           <span
-            className="font-display tabular-nums leading-none text-3xl sm:text-4xl md:text-6xl"
+            className={
+              framed
+                ? "font-display tabular-nums leading-none text-2xl sm:text-4xl"
+                : "font-display tabular-nums leading-none text-3xl sm:text-4xl md:text-6xl"
+            }
             style={{ color: "#5B6142" }}
           >
             {String(it.value).padStart(2, "0")}
           </span>
           <span
-            className="mt-2 tracking-[0.25em] sm:tracking-[0.3em] uppercase text-[0.55rem] sm:text-[0.65rem] md:text-xs"
+            className={
+              framed
+                ? "mt-1.5 tracking-[0.2em] uppercase text-[0.48rem] sm:text-[0.6rem]"
+                : "mt-2 tracking-[0.25em] sm:tracking-[0.3em] uppercase text-[0.55rem] sm:text-[0.65rem] md:text-xs"
+            }
             style={{ color: "#5B6142" }}
           >
             {it.label}
@@ -64,4 +84,3 @@ export function Countdown() {
     </div>
   );
 }
-

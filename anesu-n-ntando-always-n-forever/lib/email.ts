@@ -8,6 +8,7 @@ interface RsvpEmailData {
   contact: string;
   dietary?: string | null;
   song?: string | null;
+  message?: string | null;
   submitted_at?: string;
 }
 
@@ -107,6 +108,17 @@ export async function sendRsvpEmail(data: RsvpEmailData): Promise<void> {
                     <p style="margin:4px 0 0;font-size:16px;color:#2c1810;">${escapeHtml(data.song || "None")}</p>
                   </td>
                 </tr>
+                ${
+                  data.message
+                    ? `
+                <tr>
+                  <td style="padding:10px 0;border-bottom:1px solid #f5ede4;">
+                    <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#a08060;text-transform:uppercase;letter-spacing:1.5px;">Message to the Couple</p>
+                    <p style="margin:4px 0 0;font-size:16px;color:#2c1810;white-space:pre-line;">${escapeHtml(data.message)}</p>
+                  </td>
+                </tr>`
+                    : ""
+                }
                 <tr>
                   <td style="padding:10px 0;">
                     <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#a08060;text-transform:uppercase;letter-spacing:1.5px;">Submitted At</p>
