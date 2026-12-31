@@ -32,7 +32,7 @@ export async function sendRsvpEmail(data: RsvpEmailData): Promise<void> {
 
   const resend = new Resend(apiKey);
   const couple = weddingConfig.couple.shortNames;
-  const subject = `New RSVP from ${data.full_name} - ${data.attendance}`;
+  const subject = `Anesu and Ntando New RSVP from ${data.full_name} - ${data.attendance}`;
 
   const attendanceColor = data.attendance === "decline" ? "#c0392b" : "#27ae60";
   const attendanceLabel =
@@ -79,17 +79,16 @@ export async function sendRsvpEmail(data: RsvpEmailData): Promise<void> {
           <tr>
             <td style="padding:0 40px 32px;">
               <table width="100%" cellpadding="0" cellspacing="0">
-                ${
-                  data.partner_name
-                    ? `
+                ${data.partner_name
+      ? `
                 <tr>
                   <td style="padding:10px 0;border-bottom:1px solid #f5ede4;">
                     <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#a08060;text-transform:uppercase;letter-spacing:1.5px;">Partner / Plus One</p>
                     <p style="margin:4px 0 0;font-size:16px;color:#2c1810;">${escapeHtml(data.partner_name)}</p>
                   </td>
                 </tr>`
-                    : ""
-                }
+      : ""
+    }
                 <tr>
                   <td style="padding:10px 0;border-bottom:1px solid #f5ede4;">
                     <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#a08060;text-transform:uppercase;letter-spacing:1.5px;">Contact</p>
@@ -108,17 +107,16 @@ export async function sendRsvpEmail(data: RsvpEmailData): Promise<void> {
                     <p style="margin:4px 0 0;font-size:16px;color:#2c1810;">${escapeHtml(data.song || "None")}</p>
                   </td>
                 </tr>
-                ${
-                  data.message
-                    ? `
+                ${data.message
+      ? `
                 <tr>
                   <td style="padding:10px 0;border-bottom:1px solid #f5ede4;">
                     <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#a08060;text-transform:uppercase;letter-spacing:1.5px;">Message to the Couple</p>
                     <p style="margin:4px 0 0;font-size:16px;color:#2c1810;white-space:pre-line;">${escapeHtml(data.message)}</p>
                   </td>
                 </tr>`
-                    : ""
-                }
+      : ""
+    }
                 <tr>
                   <td style="padding:10px 0;">
                     <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#a08060;text-transform:uppercase;letter-spacing:1.5px;">Submitted At</p>

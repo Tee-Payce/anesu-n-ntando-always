@@ -255,13 +255,15 @@ export function HomePage() {
                 </cite>
               </blockquote>
 
-              <div className="mt-10 flex justify-center">
-                <img
-                  src={weddingConfig.welcome.centerPieceImage}
-                  alt="Decorative floral centerpiece"
-                  className="w-full max-w-xs sm:max-w-sm object-contain"
-                />
-              </div>
+
+            </section>
+            {/* LOVE IN FRAMES */}
+            <section className="mx-auto max-w-4xl px-5 sm:px-6 pt-12 pb-20 text-center">
+              <SectionHeading
+                eyebrow={weddingConfig.loveInFrames.eyebrow}
+                title={weddingConfig.loveInFrames.title}
+              />
+              <LoveInFramesGallery items={weddingConfig.loveInFrames.photos} />
             </section>
 
             {/* SCHEDULE / PROGRAM */}
@@ -335,6 +337,8 @@ export function HomePage() {
                 prompt={weddingConfig.heartReveal.prompt}
               />
             </section>
+
+
 
             {/* OUR LOVE STORY BOOK */}
             <section className="mx-auto max-w-3xl px-6 py-12 text-center">
@@ -628,8 +632,16 @@ export function HomePage() {
               </div>
             </section>
 
+
             {/* MESSAGE */}
             <section className="px-6 py-8">
+              <div className="mt-10 flex justify-center">
+                <img
+                  src={weddingConfig.welcome.centerPieceImage}
+                  alt="Decorative floral centerpiece"
+                  className="w-full max-w-xs sm:max-w-sm object-contain"
+                />
+              </div>
               <div
                 className="mx-auto max-w-3xl rounded-2xl border px-8 py-12 text-center"
                 style={{
@@ -648,14 +660,7 @@ export function HomePage() {
               </div>
             </section>
 
-            {/* LOVE IN FRAMES */}
-            <section className="mx-auto max-w-4xl px-5 sm:px-6 pt-12 pb-20 text-center">
-              <SectionHeading
-                eyebrow={weddingConfig.loveInFrames.eyebrow}
-                title={weddingConfig.loveInFrames.title}
-              />
-              <LoveInFramesGallery items={weddingConfig.loveInFrames.photos} />
-            </section>
+
 
             {/* FOOTER */}
             <footer

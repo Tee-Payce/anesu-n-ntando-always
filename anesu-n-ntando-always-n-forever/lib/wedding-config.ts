@@ -91,9 +91,9 @@ export const weddingConfig = {
     colors: [
       { name: "Sage Green", hex: "#9CAF88" },
       { name: "Lavender", hex: "#B8A9D9" },
-      { name: "Lilac", hex: "#C8A2C8" },
+      // { name: "Lilac", hex: "#C8A2C8" },
       { name: "Black", hex: "#1E1E1E" },
-      { name: "Ivory", hex: "#F5F0E6" },
+      { name: "Grey", hex: "#878787" },
     ],
   },
   // Replace with paths inside /public (e.g. "/photo-1.jpg") once couple photos are added
@@ -182,7 +182,7 @@ export const weddingConfig = {
     },
     {
       q: "Who can I contact for questions?",
-      a: "Anesu +263 778 481 9858 & Ntando +44 7467 296239.",
+      a: "Anesu +263 778 481 9858 & Ntando +44 7467 296239. || Mr Mare +263 773 273 641 & Mrs Shumba +44 7828 579019",
     },
     {
       q: "Do i have to buy a gift",
